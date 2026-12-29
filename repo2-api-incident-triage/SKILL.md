@@ -1,5 +1,5 @@
 ---
-name: api-incident-triage
+name: repo2-api-incident-triage
 description: Rapid incident diagnosis and remediation playbook for production API failures, error spikes, and latency regressions. Use when investigating 5xx errors, high API latency, service degradation, or triaging production outages.
 version: 1.2.0
 author: agent-registry

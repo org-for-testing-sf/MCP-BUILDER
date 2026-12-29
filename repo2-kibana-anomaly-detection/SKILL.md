@@ -1,5 +1,5 @@
 ---
-name: kibana-anomaly-detection
+name: repo2-kibana-anomaly-detection
 description: >
   Elastic ML anomaly detection — investigation/RCA, score explanation, job lifecycle
   troubleshooting, and job operations. Use when answering "what broke?"/"which entity?"/RCA,

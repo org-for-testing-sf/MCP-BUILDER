@@ -1,5 +1,5 @@
 ---
-name: openapi-governance-linter
+name: repo2-openapi-governance-linter
 description: Lints and governs OpenAPI 3.x and Swagger definitions against enterprise API design standards, security baselines, and URL conventions. Use when reviewing API specifications, checking REST endpoint conventions, or running Spectral rulesets.
 version: 2.0.0
 author: agent-registry

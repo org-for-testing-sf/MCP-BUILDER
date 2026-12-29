@@ -1,5 +1,5 @@
 ---
-name: db-migration-verifier
+name: repo2-db-migration-verifier
 description: Verifies relational database migrations (SQL, Liquibase, Flyway) for locking risks, backwards compatibility, and zero-downtime safety. Use when reviewing database migration scripts, checking table locks, or writing DDL changes.
 version: 1.1.0
 author: agent-registry

@@ -1,5 +1,5 @@
 ---
-name: k8s-pod-troubleshooter
+name: repo2-k8s-pod-troubleshooter
 description: Diagnoses and troubleshoots unhealthy Kubernetes pods in CrashLoopBackOff, OOMKilled, ImagePullBackOff, or Pending states. Use when debugging failing pods, checking container exit codes, parsing pod logs, or analyzing Kubernetes events.
 version: 2.1.0
 author: agent-registry

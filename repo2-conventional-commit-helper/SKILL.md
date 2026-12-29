@@ -1,5 +1,5 @@
 ---
-name: conventional-commit-helper
+name: repo2-conventional-commit-helper
 description: Formats semantic Conventional Commits from staged diffs with Breaking Change detection. Use when drafting commit messages, formatting git commits, or generating PR descriptions.
 version: 1.0.0
 author: agent-registry
