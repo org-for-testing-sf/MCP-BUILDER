@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "KubernetesFailureSignatures",
+  "signatures": [
+    {
+      "pattern": "OOMKilled",
+      "exitCode": 137,
+      "severity": "CRITICAL",
+      "cause": "Container memory usage exceeded cgroup limit in resources.limits.memory.",
+      "remediation": "Increase resources.limits.memory or analyze heap dumps for memory leaks."
+    },
+    {
+      "pattern": "ImagePullBackOff|ErrImagePull",
+      "exitCode": null,
+      "severity": "HIGH",
+      "cause": "Container runtime could not pull the image. Common reasons: mistyped tag, non-existent repo, or missing imagePullSecrets.",
+      "remediation": "Verify image tag exists in container registry and check imagePullSecrets credentials."
+    },
+    {
+      "pattern": "CrashLoopBackOff",
+      "exitCode": 1,
+      "severity": "HIGH",
+      "cause": "Application process exited immediately upon startup due to configuration or runtime failure.",
+      "remediation": "Check logs with `kubectl logs <pod> --previous` to inspect startup exception."
+    },
+    {
+      "pattern": "FailedScheduling",
+      "exitCode": null,
+      "severity": "HIGH",
+      "cause": "Scheduler cannot place pod onto any node. Typical reasons: insufficient CPU/memory, node taint mismatches, or unschedulable nodes.",
+      "remediation": "Inspect node capacity with `kubectl describe nodes` and review pod resource requests."
+    },
+    {
+      "pattern": "CreateContainerConfigError",
+      "exitCode": null,
+      "severity": "HIGH",
+      "cause": "Referenced ConfigMap or Secret in envFrom/volumeMounts does not exist.",
+      "remediation": "Check `kubectl get configmap` and `kubectl get secret` to ensure referenced resources exist in the namespace."
+    }
+  ]
+}

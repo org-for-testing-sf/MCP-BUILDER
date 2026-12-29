@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "APIDesignChecklist",
+  "version": "1.0.0",
+  "categories": [
+    {
+      "name": "URI and Resource Design",
+      "checks": [
+        {
+          "id": "URI-01",
+          "title": "Plural Nouns for Collections",
+          "description": "Collections must use plural nouns (e.g., /accounts, /subscriptions).",
+          "weight": "high"
+        },
+        {
+          "id": "URI-02",
+          "title": "Kebab-Case Path Segments",
+          "description": "Multi-word path segments must use lowercase kebab-case (e.g., /payment-methods).",
+          "weight": "high"
+        },
+        {
+          "id": "URI-03",
+          "title": "No CRUD Verbs in URIs",
+          "description": "Avoid verbs in paths (e.g., /create-account). HTTP methods (POST, GET, DELETE) define the action.",
+          "weight": "high"
+        }
+      ]
+    },
+    {
+      "name": "Security and Authentication",
+      "checks": [
+        {
+          "id": "SEC-01",
+          "title": "Security Scheme Registered",
+          "description": "Root components.securitySchemes defines OAuth2, OpenID Connect, or HTTP Bearer.",
+          "weight": "critical"
+        },
+        {
+          "id": "SEC-02",
+          "title": "Enforced on Mutating Endpoints",
+          "description": "Mutating endpoints require non-empty security scopes.",
+          "weight": "critical"
+        }
+      ]
+    },
+    {
+      "name": "Error Handling and RFC Standards",
+      "checks": [
+        {
+          "id": "ERR-01",
+          "title": "Problem Details (RFC 7807 / 9457)",
+          "description": "Error bodies provide 'type', 'title', 'status', 'detail', and 'instance'.",
+          "weight": "medium"
+        },
+        {
+          "id": "ERR-02",
+          "title": "Consistent 4xx and 5xx Statuses",
+          "description": "400, 401, 403, 404, 429, and 500 error responses are documented.",
+          "weight": "high"
+        }
+      ]
+    }
+  ]
+}
