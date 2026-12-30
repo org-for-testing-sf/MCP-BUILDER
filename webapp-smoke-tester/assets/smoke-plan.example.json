@@ -1,0 +1,30 @@
+{
+  "base_url": "http://127.0.0.1:3000",
+  "checks": [
+    {
+      "name": "health",
+      "path": "/health",
+      "method": "GET",
+      "expect_status": 200,
+      "expect_body_contains": "ok"
+    },
+    {
+      "name": "home document",
+      "path": "/",
+      "method": "GET",
+      "expect_status": 200,
+      "expect_body_contains": "<title>",
+      "expect_header": {
+        "name": "content-type",
+        "value_contains": "text/html"
+      }
+    },
+    {
+      "name": "missing invoice stays a client error",
+      "path": "/invoices/inv_missing",
+      "method": "GET",
+      "expect_status": 404,
+      "expect_body_contains": "not found"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "name": "orders",
+  "version": "1.0.0",
+  "tools": [
+    {
+      "name": "list_orders",
+      "description": "List orders for a customer, newest first. Use when the user asks for recent or open orders and the customer id is known.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "Customer identifier, for example cust_123."
+          },
+          "status": {
+            "type": "string",
+            "description": "Order status filter: open, paid, or cancelled.",
+            "enum": ["open", "paid", "cancelled"]
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum rows to return, from 1 to 50.",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Opaque cursor from the previous page. Omit for the first page."
+          }
+        },
+        "required": ["customer_id"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_order",
+      "description": "Fetch one order by id, including line items and payment state. Use when the user names a specific order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "description": "Order identifier, for example ord_123."
+          }
+        },
+        "required": ["order_id"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "create_order",
+      "description": "Create a draft order for a customer. Use only when the user explicitly asks to place a new order.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "customer_id": {
+            "type": "string",
+            "description": "Customer identifier that will own the order."
+          },
+          "sku": {
+            "type": "string",
+            "description": "Product SKU to add as the first line item."
+          },
+          "quantity": {
+            "type": "integer",
+            "description": "Units of the SKU, from 1 to 99.",
+            "minimum": 1,
+            "maximum": 99
+          }
+        },
+        "required": ["customer_id", "sku", "quantity"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ]
+}

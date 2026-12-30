@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "orders-readonly": {
+      "command": "npx",
+      "args": ["-y", "tsx", "src/server.ts"],
+      "env": {
+        "ORDERS_API_BASE": "https://api.example.com",
+        "ORDERS_API_TOKEN": "${ORDERS_API_TOKEN}"
+      },
+      "tools": [
+        "list_orders",
+        "get_order"
+      ],
+      "readOnly": true
+    }
+  }
+}

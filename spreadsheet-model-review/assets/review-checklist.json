@@ -1,0 +1,15 @@
+{
+  "title": "Spreadsheet review checklist",
+  "file": "",
+  "usable_for_analysis": false,
+  "checks": [
+    {"id": "HDR-1", "item": "Every header is non-empty and unique", "pass": false},
+    {"id": "ROW-1", "item": "Every data row has the same number of fields as the header", "pass": false},
+    {"id": "TYP-1", "item": "Amount and quantity columns are a single type", "pass": false},
+    {"id": "TYP-2", "item": "Identifier columns were not exported as numbers if leading zeros matter", "pass": false},
+    {"id": "DAT-1", "item": "Date columns are ISO-8601 or an agreed, consistent text format", "pass": false},
+    {"id": "EMP-1", "item": "Empty columns and blank rows are listed and excluded from totals", "pass": false}
+  ],
+  "blocked_reasons": [],
+  "producer_fixes": []
+}

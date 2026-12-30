@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<evaluations server="orders" fixture="orders-fixture-v1">
+  <qa_pair>
+    <question>For customer cust_1042, which open order has the highest total_cents, and what is that total?</question>
+    <answer>ord_8831 18400</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many paid orders does customer cust_1042 have?</question>
+    <answer>2</answer>
+  </qa_pair>
+</evaluations>
